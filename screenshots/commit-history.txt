@@ -1,0 +1,7 @@
+* 44007e9 Add merged pull request screenshot
+* 4b911ab Add Lab 1 and Lab 2 screenshots
+*   4954fa0 Merge pull request #1 from thanyaboont/feature/readme
+|\  
+| * 7f744c2 Add README for coffee-shop
+|/  
+* 9f4dd52 Add Lab 2 TypeScript files
