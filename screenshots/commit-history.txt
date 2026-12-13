@@ -1,3 +1,5 @@
+* b9805ed Update README with student name and ID
+* ccba7f4 Add commit history screenshot
 * 44007e9 Add merged pull request screenshot
 * 4b911ab Add Lab 1 and Lab 2 screenshots
 *   4954fa0 Merge pull request #1 from thanyaboont/feature/readme
