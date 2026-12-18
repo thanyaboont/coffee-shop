@@ -1,0 +1,44 @@
+### ทดสอบ API ของร้านกาแฟด้วย VS Code REST Client (คลิก "Send Request" เหนือแต่ละคำขอ)
+@baseUrl = http://localhost:8081/api
+
+### 1. ข้อความทักทาย
+GET {{baseUrl}}/hello
+
+### 2. ดูรายการกาแฟทั้งหมด ต้องได้ 200 + array
+GET {{baseUrl}}/coffees
+
+### 3. ดูกาแฟ id 1 ต้องได้ 200
+GET {{baseUrl}}/coffees/1
+
+### 4. ดูกาแฟที่ไม่มีอยู่ ต้องได้ 404
+GET {{baseUrl}}/coffees/999
+
+### 5. เพิ่มกาแฟใหม่ ต้องได้ 201 Created
+POST {{baseUrl}}/coffees
+Content-Type: application/json
+
+{ "name": "Matcha Latte", "price": 75, "type": "frappe", "description": "ชาเขียวผสมนม", "available": true }
+
+### 6. เพิ่มกาแฟข้อมูลไม่ครบ ต้องได้ 400
+POST {{baseUrl}}/coffees
+Content-Type: application/json
+
+{ "name": "No Price" }
+
+### 7. แก้ไขราคาและสถานะ ต้องได้ 200
+PATCH {{baseUrl}}/coffees/2
+Content-Type: application/json
+
+{ "price": 68, "available": false }
+
+### 8. แก้ไข id ที่ไม่มี ต้องได้ 404
+PATCH {{baseUrl}}/coffees/999
+Content-Type: application/json
+
+{ "price": 10 }
+
+### 9. ลบกาแฟ ต้องได้ 204 No Content
+DELETE {{baseUrl}}/coffees/3
+
+### 10. ลบ id ที่ไม่มี ต้องได้ 404
+DELETE {{baseUrl}}/coffees/999
