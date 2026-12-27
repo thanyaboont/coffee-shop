@@ -42,3 +42,9 @@ DELETE {{baseUrl}}/coffees/3
 
 ### 10. ลบ id ที่ไม่มี ต้องได้ 404
 DELETE {{baseUrl}}/coffees/999
+
+### 11. (บทที่ 5) PATCH ส่งเฉพาะ available: false ต้องได้ 200 และ available เป็น false
+PATCH {{baseUrl}}/coffees/2
+Content-Type: application/json
+
+{ "available": false }

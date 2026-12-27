@@ -1,17 +1,25 @@
 {
-  "name": "coffee-lab02",
+  "name": "coffee-shop",
   "version": "1.0.0",
-  "description": "แบบปฏิบัติการท้ายบทที่ 2: ระบบจัดการเมนูร้านกาแฟด้วย TypeScript",
+  "description": "โครงงานร้านกาแฟ รายวิชาการโปรแกรมฝั่งเซิร์ฟเวอร์ (บทที่ 4-5)",
   "type": "module",
   "scripts": {
-    "start": "node src/app.ts",
-    "typecheck": "tsc --noEmit"
+    "dev": "node --watch src/index.ts",
+    "start": "node src/index.ts",
+    "cli": "node src/cli.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
   },
   "keywords": [],
-  "author": "",
+  "author": "ธันยบูรณ์ ทิวาพรภานุกูล 67312786",
   "license": "ISC",
+  "dependencies": {
+    "@hono/node-server": "^2.1.5",
+    "hono": "^4.13.14"
+  },
   "devDependencies": {
     "@types/node": "^24.19.5",
-    "typescript": "~6.0"
+    "typescript": "~6.0",
+    "vitest": "^4.1.12"
   }
 }
