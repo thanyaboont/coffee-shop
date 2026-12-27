@@ -58,6 +58,12 @@ describe('PATCH /api/coffees/:id', () => {
     expect(updated.status).toBe(200)
     expect(await updated.json()).toMatchObject({ available: false })
   })
+
+  it('แก้ไข id ที่ไม่มีอยู่ได้ 404', async () => {
+    const res = await sendJson('PATCH', '/api/coffees/999', { available: false })
+    expect(res.status).toBe(404)
+    expect(await res.json()).toHaveProperty('error')
+  })
 })
 
 describe('DELETE /api/coffees/:id', () => {
