@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import { CoffeeService, type NewCoffee } from '../services/CoffeeService.ts'
 import { createCoffeeRoutes } from '../routes/coffees.ts'
+import { app } from '../app.ts'
 
 const menu: NewCoffee[] = [
   { name: 'Espresso', price: 50, type: 'hot', description: 'กาแฟเข้มข้น', available: true },
@@ -134,5 +135,21 @@ describe('Route /api/coffees (เรียกผ่าน CoffeeService)', () =>
     expect(removed.status).toBe(204)
     const missing = await app.request('/999', { method: 'DELETE' })
     expect(missing.status).toBe(404)
+  })
+})
+
+describe('app.ts (ประกอบ Route /api/coffees ถูกต้อง)', () => {
+  it('GET /api/coffees และ PATCH /api/coffees/2 ผ่าน app ตัวจริง', async () => {
+    const list = await app.request('/api/coffees')
+    expect(list.status).toBe(200)
+    expect(await list.json()).toHaveLength(3)
+
+    const patched = await app.request('/api/coffees/2', {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ available: false }),
+    })
+    expect(patched.status).toBe(200)
+    expect(await patched.json()).toMatchObject({ id: 2, name: 'Latte', available: false })
   })
 })
